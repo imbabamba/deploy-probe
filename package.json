@@ -1,0 +1,17 @@
+{
+  "name": "deploy-probe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny web app for trying out deploy platforms",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
