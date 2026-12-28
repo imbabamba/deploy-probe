@@ -1,6 +1,12 @@
 import { readFile } from "node:fs/promises";
 import express from "express";
 
+const setting = process.env.REQUIRED_SETTING;
+if (!setting) {
+  console.error("REQUIRED_SETTING is not set");
+  process.exit(1);
+}
+
 const startedAt = new Date().toISOString();
 const page = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 const port = Number(process.env.PORT ?? 3000);
