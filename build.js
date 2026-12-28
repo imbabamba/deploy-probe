@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { marked } from "marked";
 
 const { version } = JSON.parse(await readFile("package.json", "utf8"));
 const page = `<!doctype html>
@@ -6,7 +7,7 @@ const page = `<!doctype html>
 <meta charset="utf-8">
 <title>deploy-probe</title>
 <h1>deploy-probe ${version}</h1>
-<p>Built ${new Date().toISOString()}</p>
+${marked.parse("Built " + new Date().toISOString())}
 </html>
 `;
 
